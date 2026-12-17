@@ -2,7 +2,7 @@
 
 Folder Icon is a small Nextcloud app that shows a picture as the folder icon in the Files web UI.
 
-Latest version: `0.2.0`
+Latest version: `0.2.1`
 
 ## How It Works
 
@@ -18,7 +18,7 @@ Icons are small thumbnails (128 px, 256 px in grid view) made by Nextcloud's pre
 
 ## Requirements
 
-- Nextcloud 32
+- Nextcloud 32, 33, 34 or 35
 - Files app enabled
 
 ## Installation
@@ -27,11 +27,11 @@ Install the latest release from GitHub:
 
 ```bash
 cd /tmp
-curl -L https://github.com/KaMiKenZa/nextcloud-foldericon/archive/refs/tags/v0.2.0.tar.gz -o foldericon.tar.gz
+curl -L https://github.com/KaMiKenZa/nextcloud-foldericon/archive/refs/tags/v0.2.1.tar.gz -o foldericon.tar.gz
 tar -xzf foldericon.tar.gz
 
 sudo rm -rf /var/www/nextcloud/apps/foldericon
-sudo cp -a nextcloud-foldericon-0.2.0 /var/www/nextcloud/apps/foldericon
+sudo cp -a nextcloud-foldericon-0.2.1 /var/www/nextcloud/apps/foldericon
 sudo chown -R www-data:www-data /var/www/nextcloud/apps/foldericon
 
 sudo -u www-data php /var/www/nextcloud/occ app:enable foldericon
@@ -57,13 +57,13 @@ sudo -u www-data php /var/www/nextcloud/occ upgrade
 sudo -u www-data php /var/www/nextcloud/occ app:list | grep foldericon
 ```
 
-The app list should show `foldericon: 0.2.0`.
+The app list should show `foldericon: 0.2.1`.
 
 ## Notes
 
 - This affects the Nextcloud web Files UI only.
 - Mobile apps and desktop sync clients may still show the default folder icon.
-- Version 0.2.0 adds a database table (`oc_foldericon_icons`); `occ upgrade` creates it.
+- Version 0.2.0 added a database table (`oc_foldericon_icons`); `occ upgrade` creates it.
 - Folders are looked up in batches of up to 60 per request, only for rows that are on screen.
 
 ## License
