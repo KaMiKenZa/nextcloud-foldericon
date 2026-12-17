@@ -498,15 +498,39 @@
 	const isImageNode = (node) => node && node.type !== 'folder' && typeof node.mime === 'string'
 		&& node.mime.startsWith('image/') && node.mime !== 'image/svg+xml';
 
-	const registerActions = () => {
+	/*
+	 * Nextcloud 32 (@nextcloud/files 3) reads actions from window._nc_fileactions.
+	 * Nextcloud 33+ (@nextcloud/files 4) reads them from window._nc_files_scope.v4_0.fileActions
+	 * and refreshes its menus when the registry fires "register:action".
+	 * Registering in both places is harmless: each version ignores the other one.
+	 */
+	const addLegacyAction = (action) => {
 		if (!Array.isArray(window._nc_fileactions)) {
 			window._nc_fileactions = [];
 		}
-		const actions = window._nc_fileactions;
+		if (!window._nc_fileactions.some((existing) => existing?.id === action.id)) {
+			window._nc_fileactions.push(action);
+		}
+	};
+
+	const addScopedAction = (action) => {
+		window._nc_files_scope ??= {};
+		const scope = (window._nc_files_scope.v4_0 ??= {});
+		scope.fileActions ??= new Map();
+		if (scope.fileActions.has(action.id)) {
+			return;
+		}
+		scope.fileActions.set(action.id, action);
+		// Only notify a registry the Files app created; never create one, it must be its own class.
+		if (scope.registry && typeof scope.registry.dispatchEvent === 'function') {
+			scope.registry.dispatchEvent(new CustomEvent('register:action', { detail: action }));
+		}
+	};
+
+	const registerActions = () => {
 		const add = (action) => {
-			if (!actions.some((existing) => existing?.id === action.id)) {
-				actions.push(action);
-			}
+			addLegacyAction(action);
+			addScopedAction(action);
 		};
 
 		add({
