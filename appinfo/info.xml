@@ -7,9 +7,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 	xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>foldericon</id>
 	<name>Folder Icon</name>
-	<summary>Use a foldericon image inside a folder as that folder's icon in Files.</summary>
-	<description>Shows a custom icon for folders in the Files web UI when the folder contains an image named foldericon.</description>
-	<version>0.1.1</version>
+	<summary>Show a picture as the folder icon in Files: pick one, or use the first image automatically.</summary>
+	<description>Shows a picture as the folder icon in the Files web UI. Click the small image button on a folder icon (or use the folder menu) to choose a picture; otherwise a foldericon.* file or the first image in the folder is used. Icons are small cached thumbnails.</description>
+	<version>0.2.0</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author>KaMiKenZa</author>
 	<namespace>FolderIcon</namespace>
